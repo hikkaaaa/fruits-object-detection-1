@@ -26,12 +26,12 @@ app.add_middleware(
 model = YOLO("backend/model/best.pt")
 
 #=======Serve frontend static files (JS and CSS)========
-app.mount("/static", StaticFiles(directory="frontend"), name="static")
+app.mount("/static", StaticFiles(directory="frontend/static"), name="static")
 
 #=======Serve index.html at root=======
 @app.get("/")
 def serve_index():
-    return FileResponse(os.path.join("frontend", "index.html"))
+    return FileResponse("frontend/index.html")
 
 #=======First Feature -> Image upload (returns annotated PNG)========
 @app.post("/predict/")
