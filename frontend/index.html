@@ -18,6 +18,19 @@
     <h2>Annotated Image</h2>
     <img id="resultImg" src="" alt="Result will appear here">
 
+    <hr>
+
+    <h2>Webcam Feature</h2>
+    <!--webcam start button-->
+    <button id = "startWebcamBtn">Start Webcam</button>
+    <button id = "stopWebcamBtn" style="display:none;">Stop Webcam</button>
+
+    <!--Video stream-->
+    <div style = "position:relative; display:inline-block;">
+        <video id="webcam" width="640" height="480" autoplay style="border:1px solid black;"></video>
+        <canvas id="webcamCanvas" width="640" height="480" style="position:absolute; top:0; left:0;"></canvas>
+    </div>
+    
     <script src = "/static/script.js" defer></script>
 </body>
 </html>
