@@ -2,7 +2,7 @@ const uploadBtn = document.getElementById('uploadBtn');
 const imageInput = document.getElementById('imageInput');
 const resultImg = document.getElementById('resultImg');
 
-const backendUrl = 'http://127.0.0.1:8000/predict/';
+const backendUrl = '/predict/';
 
 uploadBtn.addEventListener('click', async () => {
     const file = imageInput.files[0];

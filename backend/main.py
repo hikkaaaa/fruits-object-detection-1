@@ -4,7 +4,9 @@ from ultralytics import YOLO
 from PIL import Image #load images in Python
 import numpy as np
 import io #io.BytesIO - allows sending images back to frontend in memory
-from fastapi.responses import StreamingResponse #-used for sending images back to user
+from fastapi.responses import StreamingResponse, FileResponse #-used for sending images back to user
+import os
+from fastapi.staticfiles import StaticFiles #serve static files like JS and CSS
 
 app = FastAPI()
 
@@ -22,6 +24,14 @@ app.add_middleware(
 
 #========Load YOLO Model======
 model = YOLO("backend/model/best.pt")
+
+#=======Serve frontend static files (JS and CSS)========
+app.mount("/static", StaticFiles(directory="frontend"), name="static")
+
+#=======Serve index.html at root=======
+@app.get("/")
+def serve_index():
+    return FileResponse(os.path.join("frontend", "index.html"))
 
 #=======First Feature -> Image upload (returns annotated PNG)========
 @app.post("/predict/")
