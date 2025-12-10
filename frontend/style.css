@@ -1,0 +1,15 @@
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 30px;
+    text-align: center;
+}
+
+input, button {
+    margin: 10px;
+}
+
+img{
+    max-width: 500px;
+    border: 2px solid #ccc;
+    margin-top: 20px;
+}
