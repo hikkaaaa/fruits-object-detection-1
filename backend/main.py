@@ -71,8 +71,3 @@ async def predict_webcam(file: UploadFile = File(...)):
             "bbox": xywh 
         })
     return detections
-
-#========Root============
-@app.get("/")
-def root(): 
-    return {"message" : "YOLO backend running"}
