@@ -42,6 +42,7 @@ async def predict(file: UploadFile = File(...)):
     result = results[0] #model gives results
 
     annotated = result.plot() #plot the result
+    annotated = annotated[:, :, ::-1] #convert BGR to RGB
     annotated_img = Image.fromarray(annotated) #get the labeled image
 
     buf = io.BytesIO() #buf will sen the image back to frontend as pdf (the labeled image)
