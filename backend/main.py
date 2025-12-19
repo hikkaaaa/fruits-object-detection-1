@@ -56,7 +56,7 @@ async def predict(file: UploadFile = File(...)):
 @app.post("/predict-webcam/")
 async def predict_webcam(file: UploadFile = File(...)):
     image = Image.open(file.file)
-    results = model(image)
+    results = model(image, conf=0.9, iou=0.5)
     result = results[0]
 
     detections = []

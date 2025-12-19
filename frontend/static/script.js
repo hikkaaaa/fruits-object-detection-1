@@ -55,7 +55,7 @@ startBtn.addEventListener('click', async () => {
         stopBtn.style.display = "inline-block";
 
         //start sending frames to backend every 500ms
-        detectionInterval = setInterval(sendFrameToBackend, 500)
+        detectionInterval = setInterval(sendFrameToBackend, 800)
     }catch(err){
         alert("Cannot access webcam!");
         console.error(err);
